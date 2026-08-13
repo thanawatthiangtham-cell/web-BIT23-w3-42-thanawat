@@ -86,7 +86,7 @@
     
     <?php
         include "action/connect.php";
-        $sql = "SELECT * FROM orders";
+        $sql = "SELECT * FROM orders
         $result = mysqli_query($con, $sql);
     ?>
 
@@ -108,11 +108,11 @@
                 <tr>
                     <td><?= $order["orders_id"] ?></td>
                     <td><?= $order["name"] ?></td>
-                    <td><?= $order["pamyment"] ?></td> 
+                    <td><?= $order["payment"] ?></td> 
                     <td><?= $order["usage_type"] ?></td>
                     <td><?= $order["room_id"] ?></td>
                     <td>
-                        <img src="<?= $order["imaeg"] ?>" alt="Room Image">
+                        <img src="<?= $order["image"] ?>" alt="Room image">
                     </td>
                 </tr>
             <?php endforeach; ?>
