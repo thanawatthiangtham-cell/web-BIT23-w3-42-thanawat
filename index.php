@@ -8,87 +8,141 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
 
+    
     <style>
-        /* สไตล์พื้นฐานของหน้าเว็บ */
-        body {
-            font-family: 'Sarabun', sans-serif;
-            background-color: #f4f6f9;
-            color: #333;
-            margin: 40px auto;
-            max-width: 1000px;
-            padding: 0 20px;
-        }
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: "Segoe UI", sans-serif;
+}
 
-        /* ตกแต่งตาราง */
-        table {
-            width: 100%;
-            border-collapse: collapse; /* ยุบเส้นขอบซ้อนกัน */
-            background-color: #ffffff;
-            border-radius: 8px;
-            overflow: hidden; /* ทำให้มุมตารางมนตาม border-radius */
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* ใส่เงาเบาๆ */
-            margin-bottom: 25px;
-        }
+body{
+background:#eef8ff;
+color:#333;
+}
 
-        /* ตกแต่งหัวตาราง */
-        th {
-            background-color: #4F46E5; /* สีน้ำเงินโมเดิร์น */
-            color: #ffffff;
-            font-weight: 500;
-            padding: 14px 16px;
-            text-align: left;
-        }
+/* ================= NAVBAR ================= */
+nav{
+background:#4da6ff;
+color:white;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 50px;
+box-shadow:0 3px 10px rgba(0,0,0,.1);
+}
 
-        /* ตกแต่งแถวและข้อมูล */
-        td {
-            padding: 12px 16px;
-            border-bottom: 1px solid #e5e7eb;
-            vertical-align: middle;
-        }
+nav h2{
+font-weight:600;
+}
 
-        /* สลับสีแถวให้ดูง่ายขึ้น (Zebra Striping) */
-        tr:nth-child(even) {
-            background-color: #f9fafb;
-        }
+nav .menu a{
+color:white;
+text-decoration:none;
+margin-left:15px;
+padding:8px 15px;
+border-radius:6px;
+transition:.3s;
+}
 
-        /* ไฮไลท์แถวเมื่อเอาเมาส์ไปชี้ */
-        tr:hover {
-            background-color: #f3f4f6;
-        }
+nav .menu a:hover,
+nav .menu a.active{
+background:white;
+color:#4da6ff;
+}
 
-        /* จัดการรูปภาพในตาราง */
-        table img {
-            width: 120px;
-            height: 80px;
-            object-fit: cover; /* บังคับรูปไม่ให้เบี้ยว */
-            border-radius: 6px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-        }
+/* ================= CONTENT ================= */
 
-        /* ตกแต่งปุ่มลิงก์ด้านล่าง */
-        .btn-link {
-            display: inline-block;
-            background-color: #4F46E5;
-            color: white;
-            padding: 10px 20px;
-            text-decoration: none;
-            border-radius: 6px;
-            font-weight: 500;
-            transition: background-color 0.2s ease;
-        }
+.container{
+width:90%;
+margin:40px auto;
+background:white;
+padding:25px;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
 
-        .btn-link:hover {
-            background-color: #4338CA; /* สีจะเข้มขึ้นเล็กน้อยเมื่อชี้ */
-        }
-    </style>
+h3{
+margin-bottom:20px;
+color:#3399ff;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+table th{
+background:#66b3ff;
+color:white;
+padding:12px;
+}
+
+table td{
+padding:12px;
+text-align:center;
+border-bottom:1px solid #ddd;
+}
+
+table tr:hover{
+background:#f2f9ff;
+}
+
+img{
+width:140px;
+border-radius:8px;
+}
+
+/* ================= BUTTON ================= */
+
+.btn{
+display:inline-block;
+text-decoration:none;
+background:#4da6ff;
+color:white;
+padding:10px 18px;
+border-radius:8px;
+margin-bottom:20px;
+margin-right:10px;
+transition:.3s;
+}
+
+.btn:hover{
+background:#3399ff;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+margin-top:50px;
+background:#4da6ff;
+color:white;
+text-align:center;
+padding:18px;
+}
+
+</style>
 </head>
 <body>
     
     <?php
         include "action/connect.php";
-        $sql = "SELECT * FROM orders
+        $sql = "SELECT * FROM orders";
         $result = mysqli_query($con, $sql);
     ?>
+    <nav>
+
+<h2>🏨 ระบบจองห้องพัก</h2>
+
+<div class="menu">
+<a href="index.php" class="active">หน้าหลัก</a>
+ <a href="rooms.php" class="btn-link">Go to rooms</a>
+<a href="add_order.php">เพิ่มรายการ</a>
+<a href="manage_order.php">จัดการรายการ</a>
+</div>
+
+</nav>
 
     <h2>รายการการจองห้องพัก</h2>
 
@@ -119,7 +173,9 @@
         </tbody>
     </table>
 
-    <a href="rooms.php" class="btn-link">Go to rooms</a>
+   <footer>
+&copy; <?php echo date("Y"); ?> © 2026 ระบบจัดการการจองห้องพัก | Hotel Management System
+</footer>
      
 </body>
 </html>

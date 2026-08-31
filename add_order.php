@@ -6,6 +6,135 @@
     <title>Document</title>
 </head>
 <body>
+    <style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: "Segoe UI", sans-serif;
+}
+
+body{
+background:#eef8ff;
+color:#333;
+}
+
+/* ================= NAVBAR ================= */
+nav{
+background:#4da6ff;
+color:white;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 50px;
+box-shadow:0 3px 10px rgba(0,0,0,.1);
+}
+
+nav h2{
+font-weight:600;
+}
+
+nav .menu a{
+color:white;
+text-decoration:none;
+margin-left:15px;
+padding:8px 15px;
+border-radius:6px;
+transition:.3s;
+}
+
+nav .menu a:hover{
+background:white;
+color:#4da6ff;
+}
+
+/* ================= CONTENT & FORM ================= */
+.container{
+width:90%;
+max-width: 600px;
+margin:40px auto;
+background:white;
+padding:30px;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+h3{
+margin-bottom:25px;
+color:#3399ff;
+text-align: center;
+}
+
+form label{
+display: block;
+font-weight: 600;
+margin-bottom: 8px;
+color: #444;
+}
+
+form input[type="text"],
+form select{
+width: 100%;
+padding: 12px 15px;
+border: 1px solid #ccc;
+border-radius: 8px;
+font-size: 14px;
+outline: none;
+transition: .3s;
+background: #fdfdfd;
+}
+
+form input[type="text"]:focus,
+form select:focus{
+border-color: #4da6ff;
+box-shadow: 0 0 5px rgba(77, 166, 255, 0.4);
+background: #fff;
+}
+
+/* จัดระยะห่างแท็ก br เดิมให้ดูสวยงามขึ้น */
+form br {
+display: block;
+margin-bottom: 18px;
+content: "";
+}
+
+/* ================= BUTTON ================= */
+button{
+width: 100%;
+border: none;
+cursor: pointer;
+display:inline-block;
+text-decoration:none;
+background:#4da6ff;
+color:white;
+padding:12px 18px;
+border-radius:8px;
+font-size: 16px;
+font-weight: 600;
+transition:.3s;
+}
+
+button:hover{
+background:#3399ff;
+}
+
+/* ================= FOOTER ================= */
+footer{
+margin-top:50px;
+background:#4da6ff;
+color:white;
+text-align:center;
+padding:18px;
+}
+</style>
+<nav>
+<h2>🏨 ระบบจองห้องพัก</h2>
+<div class="menu">
+<a href="index.php">หน้าหลัก</a>
+<a href="rooms.php" class="btn-link">Go to rooms</a>
+<a href="add_order.php">เพิ่มรายการ</a>
+<a href="manage_order.php">จัดการรายการ</a>
+</div></nav>
 
 
 
@@ -52,5 +181,9 @@
     <button>บันทึก</buttom>
 
     </form>
+    <footer>
+&copy; <?php echo date("Y"); ?> © 2026 ระบบจัดการการจองห้องพัก | Hotel Management System
+</footer>
+
 </body>
 </html>

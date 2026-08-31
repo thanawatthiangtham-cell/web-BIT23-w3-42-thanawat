@@ -8,82 +8,119 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-    <style>
-        /* สไตล์พื้นฐาน (ใช้ธีมเดียวกับหน้า Orders) */
-        body {
-            font-family: 'Sarabun', sans-serif;
-            background-color: #f4f6f9;
-            color: #333;
-            margin: 40px auto;
-            max-width: 1000px;
-            padding: 0 20px;
-        }
+   
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: "Segoe UI", sans-serif;
+}
 
-        h2 {
-            color: #1f2937;
-            margin-bottom: 20px;
-        }
+body{
+background:#eef8ff;
+color:#333;
+}
 
-        /* ตกแต่งตาราง */
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            background-color: #ffffff;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            margin-bottom: 25px;
-        }
+/* ================= NAVBAR ================= */
+.navbar{
+background:#4da6ff;
+color:white;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 50px;
+box-shadow:0 3px 10px rgba(0,0,0,.1);
+}
 
-        /* หัวตาราง (ใช้สี Indigo เหมือนกันเพื่อความต่อเนื่อง) */
-        th {
-            background-color: #4F46E5; 
-            color: #ffffff;
-            font-weight: 500;
-            padding: 14px 16px;
-            text-align: left;
-        }
+.navbar .brand{
+font-size: 20px;
+font-weight:600;
+color: white;
+text-decoration: none;
+}
 
-        /* ข้อมูลในตาราง */
-        td {
-            padding: 14px 16px;
-            border-bottom: 1px solid #e5e7eb;
-            vertical-align: middle;
-        }
+.nav-links{
+display: flex;
+list-style: none;
+}
 
-        /* สลับสีแถว */
-        tr:nth-child(even) {
-            background-color: #f9fafb;
-        }
+.nav-links li a{
+color:white;
+text-decoration:none;
+margin-left:15px;
+padding:8px 15px;
+border-radius:6px;
+transition:.3s;
+}
 
-        /* ไฮไลท์เมื่อเมาส์ชี้ */
-        tr:hover {
-            background-color: #f3f4f6;
-        }
+.nav-links li a:hover,
+.nav-links li a.active{
+background:white;
+color:#4da6ff;
+}
 
-        /* ตกแต่งปุ่มลิงก์ด้านล่าง */
-        .btn-link {
-            display: inline-block;
-            background-color: #4F46E5;
-            color: white;
-            padding: 10px 20px;
-            text-decoration: none;
-            border-radius: 6px;
-            font-weight: 500;
-            transition: background-color 0.2s ease;
-        }
+/* ================= CONTENT ================= */
+.container{
+width:90%;
+max-width: 1200px;
+margin:40px auto;
+background:white;
+padding:25px;
+border-radius:12px;
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
 
-        .btn-link:hover {
-            background-color: #4338CA;
-        }
+.page-title{
+margin-bottom:20px;
+color:#3399ff;
+}
 
-        /* แถม: สไตล์สำหรับจัดตัวอักษรให้อยู่ตรงกลาง (ถ้าต้องการ) */
-        .text-center {
-            text-align: center;
-        }
-    </style>
+/* ================= TABLE ================= */
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+table th{
+background:#66b3ff;
+color:white;
+padding:12px;
+text-transform: uppercase;
+font-size: 14px;
+}
+
+table td{
+padding:12px;
+text-align:center;
+border-bottom:1px solid #ddd;
+}
+
+table tr:hover{
+background:#f2f9ff;
+}
+
+/* ================= FOOTER ================= */
+footer{
+margin-top:50px;
+background:#4da6ff;
+color:white;
+text-align:center;
+padding:18px;
+}
+</style>
 </head>
 <body>
+ <nav class="navbar">
+<a href="index.php" class="brand">MANROOD67</a>
+<ul class="nav-links">
+<li><a href="index.php">ข้อมูลการเข้าพัก</a></li>
+<a href="rooms.php" class="btn-link">Go to rooms</a>
+<li><a href="manage_order.php">จัดการการเข้าพัก</a></li>
+<li><a href="add_order.php">เพิ่มข้อมูลการเข้าพัก</a></li>
+
+</ul>
+</nav>
     
     <?php
         include "action/connect.php";
@@ -114,8 +151,10 @@
             <?php endforeach; ?>
         </tbody>
     </table>
+    <footer>
+&copy; <?php echo date("Y"); ?> © 2026 ระบบจัดการการจองห้องพัก | Hotel Management System
+</footer>
 
-    <a href="index.php" class="btn-link"> กลับหน้าหลัก </a>
      
 </body>
 </html>
